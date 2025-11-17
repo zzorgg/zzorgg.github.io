@@ -1,0 +1,12 @@
+@font-face {
+  font-family: Inter;
+  src: url("./fonts/Inter.ttf");
+}
+
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: black --default;
+};
+@theme {
+  --font-inter: Inter, sans-serif;
+}

@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Saif Ali Khan – Cartoon-Style Portfolio
+
+Modern, playful, minimal portfolio built with **Tailwind CSS v4 + daisyUI 5**. Uses a custom light theme (`saiftoon`) plus dark fallback (`synthwave`). No heavy JS framework – just semantic HTML, utility classes, and a sprinkle of progressive enhancement. Themes now persist using `localStorage` and are applied early to avoid a flash of the default light theme.
+
+## Tech Stack
+
+- Tailwind CSS v4 (via `@tailwindcss/cli`)
+- daisyUI 5 (component classes & theming)
+- Custom daisyUI theme defined in `src/input.css`
+- Vanilla JavaScript (`scripts/main.js`) for navigation highlights, theme persistence & active nav state
+
+## Project Structure
+
+```text
+index.html          # All portfolio sections + hero + theme toggle + FAB actions
+src/input.css       # Tailwind + daisyUI plugin + custom theme + tiny utilities
+src/output.css      # Generated stylesheet (do not edit manually)
+asset/script.js     # Small enhancements (time, active nav, view transitions)
+data.txt            # Raw content reference source
+package.json        # Build script for Tailwind
+```
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run build:css   # Watches and rebuilds src/output.css
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `index.html` directly (VS Code Live Preview / any static server). The dark theme toggle uses a daisyUI `theme-controller` checkbox.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Theme Persistence
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The theme toggle stores the current theme (`light` or `dark`) in `localStorage`. An inline script in the `<head>` applies the saved theme **before CSS loads** to prevent a flash of the default theme. If you remove that inline script you'll still get persistence, but you may see a brief flicker on reload.
 
-## Learn More
+Relevant code:
 
-To learn more about Next.js, take a look at the following resources:
+`index.html` (inline `<script>` before stylesheet) and `scripts/main.js` (syncs checkbox + updates storage).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Custom Theme
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The theme lives inside `@plugin "daisyui/theme"` in `src/input.css`. Adjust OKLCH color variables or radii for a different feel.
 
-## Deploy on Vercel
+Key variables:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `--color-primary` (violet accent)
+- `--color-secondary` (mint teal)
+- `--color-accent` (sunny orange)
+- `--radius-*` values for rounded cartoon edges
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Editing Content
+
+- Hero text: inside `<section id="top">`
+- Sections: `#about`, `#experience`, `#skills`, `#projects`, `#achievements`, `#contact`
+- Add/remove project cards inside the `.carousel`
+- Skills are simple `<span class="badge">` elements
+
+## Accessibility & UX
+
+- Semantic landmarks (header, sections, footer)
+- Alt text for images
+- Focus-friendly navigation & smooth scroll
+- Color contrast via theme `*-content` variables
+
+## Deployment
+
+Any static host (GitHub Pages, Netlify, Vercel). Ensure `src/output.css` is built before pushing. Optional: add a GitHub Action to run `npm run build:css` on release.
+
+## Future Enhancements (Ideas)
+
+- Form backend (Formspree / API)
+- Add real social/profile links
+- Project filtering using daisyUI `filter` component
+- Lazy-loaded images
+- Add Open Graph + Twitter meta tags
+
+## License
+
+Content © 2025 Saif Ali Khan. Personal content is proprietary; structure & non-personal code may be reused with attribution.
